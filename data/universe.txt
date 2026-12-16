@@ -1,0 +1,84 @@
+# Universe pemindaian mingguan (mendekati IDX80, saham likuid). Satu kode per baris.
+# Tambahkan kata "bank" untuk emiten bank agar memakai aturan skor & valuasi bank.
+# Silakan edit bebas; saham kecil sering datanya tidak lengkap di sumber gratis.
+BBCA bank
+BBRI bank
+BMRI bank
+BBNI bank
+BRIS bank
+BBTN bank
+BNGA bank
+BDMN bank
+BTPS bank
+ARTO bank
+TLKM
+ISAT
+EXCL
+TOWR
+TBIG
+MTEL
+ASII
+UNTR
+AUTO
+ICBP
+INDF
+MYOR
+UNVR
+CPIN
+JPFA
+SIDO
+KLBF
+HMSP
+GGRM
+AMRT
+MIDI
+ACES
+MAPI
+MAPA
+ERAA
+CTRA
+BSDE
+PWON
+SMRA
+SMGR
+INTP
+INKP
+TKIM
+ADRO
+AADI
+PTBA
+ITMG
+HRUM
+INDY
+MEDC
+PGAS
+AKRA
+ANTM
+INCO
+MDKA
+TINS
+NCKL
+MBMA
+AMMN
+BRPT
+TPIA
+ESSA
+JSMR
+SCMA
+MNCN
+EMTK
+BUKA
+GOTO
+HEAL
+MIKA
+SILO
+PGEO
+ARNA
+DSNG
+AALI
+LSIP
+SSMS
+TAPG
+SRTG
+BFIN
+AVIA
