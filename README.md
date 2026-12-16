@@ -1,111 +1,76 @@
-# =============================================
-# AUTO UPLOAD TO GITHUB - TINGGAL KLIK!
-# =============================================
+# Bot Saham ala Warren Buffett (IDX + Telegram)
 
-Write-Host "🚀 STOCK-GOD v11 - Auto GitHub Upload" -ForegroundColor Cyan
-Write-Host "=====================================" -ForegroundColor Cyan
-Write-Host ""
+Mesin analisis saham Bursa Efek Indonesia berbasis prinsip Warren Buffett, ditulis dalam **Rust**.
+Bot ini memberi skor kualitas bisnis, menghitung nilai intrinsik, lalu menentukan **zona beli**, **pemicu entry**, dan **sinyal jual**.
+Semua hasil dikirim ke room chat **Telegram** secara terjadwal.
 
-# Step 1: Initialize Git
-Write-Host "📦 Step 1: Initializing Git..." -ForegroundColor Yellow
-git init
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "❌ Git not installed! Download from: https://git-scm.com/download/win" -ForegroundColor Red
-    Write-Host "After install, run this script again." -ForegroundColor Yellow
-    pause
-    exit
-}
+**100% gratis**: data Yahoo Finance, Telegram Bot API, dan GitHub Actions. Tidak ada API berbayar maupun langganan.
 
-# Step 2: Add all files
-Write-Host "✅ Git initialized!" -ForegroundColor Green
-Write-Host ""
-Write-Host "📁 Step 2: Adding all files..." -ForegroundColor Yellow
-git add .
-Write-Host "✅ Files added!" -ForegroundColor Green
-Write-Host ""
+> Alat bantu analisis, bukan jaminan profit atau nasihat investasi berlisensi. Keputusan dan order tetap di tangan Anda.
 
-# Step 3: Commit
-Write-Host "💾 Step 3: Creating commit..." -ForegroundColor Yellow
-git commit -m "Initial commit - STOCK-GOD v11 AI Stock Analysis Platform"
-Write-Host "✅ Commit created!" -ForegroundColor Green
-Write-Host ""
+## Apa yang dilakukan
 
-# Step 4: Rename branch to main
-Write-Host "🔀 Step 4: Setting main branch..." -ForegroundColor Yellow
-git branch -M main
-Write-Host "✅ Branch set to main!" -ForegroundColor Green
-Write-Host ""
+| Kapan (WIB) | Tugas |
+|---|---|
+| Sabtu 08.00 | Memindai fundamental semua saham di `data/universe.txt`, lalu mengirim Top 10 |
+| Senin–Jumat 16.30 | Mengirim sinyal harian (hanya yang statusnya berubah) |
+| Senin–Jumat tiap 30 menit, malam & akhir pekan tiap 2 jam | Membalas perintah Telegram |
 
-# Step 5: Instructions for GitHub
-Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "🌐 NEXT STEPS - SUPER SIMPLE!" -ForegroundColor Cyan
-Write-Host "========================================" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "1. KLIK LINK INI untuk create GitHub repo:" -ForegroundColor Yellow
-Write-Host "   👉 https://github.com/new" -ForegroundColor Green
-Write-Host ""
-Write-Host "2. Di halaman GitHub:" -ForegroundColor Yellow
-Write-Host "   - Repository name: stock-god-v11" -ForegroundColor White
-Write-Host "   - Description: AI Stock Analysis Platform" -ForegroundColor White
-Write-Host "   - Public ✅" -ForegroundColor White
-Write-Host "   - JANGAN centang 'Add README' ❌" -ForegroundColor Red
-Write-Host "   - Click 'Create repository' ✅" -ForegroundColor Green
-Write-Host ""
-Write-Host "3. COPY URL yang muncul (format: https://github.com/USERNAME/stock-god-v11.git)" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "4. PASTE URL ke sini dan tekan Enter:" -ForegroundColor Yellow
+Perintah Telegram: `/analisa BBCA` · `/top` · `/posisi` · `/watchlist` · `/tambah KODE` · `/hapus KODE` · `/beli KODE HARGA LOT` · `/jual KODE HARGA LOT` · `/modal ANGKA` · `/chatid` · `/bantuan`
 
-# Get GitHub URL from user
-$githubUrl = Read-Host "GitHub URL"
+Contoh alert (modal Rp50 juta):
 
-if ($githubUrl -eq "") {
-    Write-Host "❌ URL kosong! Jalankan ulang script ini." -ForegroundColor Red
-    pause
-    exit
-}
+```
+BBRI · ZONA BELI - tunggu konfirmasi
+Harga 2.900 · Nilai intrinsik 4.332 · MoS 33,1% (syarat 25,0%)
+Skor Buffett 81 (A) · data 100,0%
+• Harga sudah murah, tunggu pemicu teknikal.
+  Entry 1: ≤ 3.240 · 7 lot
+  Entry 2: ≤ 2.910 · 8 lot
+  Entry 3: ≤ 2.620 · 9 lot
+RSI 39 · MA20 3.044 · MA50 2.959
+```
 
-# Step 6: Add remote
-Write-Host ""
-Write-Host "🔗 Step 5: Connecting to GitHub..." -ForegroundColor Yellow
-git remote add origin $githubUrl
-Write-Host "✅ Connected!" -ForegroundColor Green
-Write-Host ""
+Kode saham di setiap alert adalah tautan ke halaman saham tersebut di Stockbit.
 
-# Step 7: Push to GitHub
-Write-Host "📤 Step 6: Uploading to GitHub..." -ForegroundColor Yellow
-Write-Host "⏳ Please wait..." -ForegroundColor Yellow
-git push -u origin main
+## Dokumentasi
 
-if ($LASTEXITCODE -eq 0) {
-    Write-Host ""
-    Write-Host "========================================" -ForegroundColor Green
-    Write-Host "✅ SUCCESS! APP UPLOADED TO GITHUB!" -ForegroundColor Green
-    Write-Host "========================================" -ForegroundColor Green
-    Write-Host ""
-    Write-Host "🌐 Your GitHub repo:" -ForegroundColor Cyan
-    Write-Host "   $githubUrl" -ForegroundColor Green
-    Write-Host ""
-    Write-Host "🚀 NEXT: Deploy to Vercel (FREE Hosting)" -ForegroundColor Cyan
-    Write-Host "   1. Go to: https://vercel.com/new" -ForegroundColor Yellow
-    Write-Host "   2. Sign in with GitHub" -ForegroundColor Yellow
-    Write-Host "   3. Import 'stock-god-v11' repository" -ForegroundColor Yellow
-    Write-Host "   4. Click 'Deploy'" -ForegroundColor Yellow
-    Write-Host "   5. DONE! App will be live in 30 seconds" -ForegroundColor Green
-    Write-Host ""
-    Write-Host "Your app URL will be: https://stock-god-v11.vercel.app" -ForegroundColor Cyan
-    Write-Host ""
-} else {
-    Write-Host ""
-    Write-Host "❌ Push failed!" -ForegroundColor Red
-    Write-Host "Possible reasons:" -ForegroundColor Yellow
-    Write-Host "1. Wrong GitHub URL" -ForegroundColor White
-    Write-Host "2. Need to login to GitHub first" -ForegroundColor White
-    Write-Host "3. Repository already exists" -ForegroundColor White
-    Write-Host ""
-    Write-Host "Run this command manually:" -ForegroundColor Yellow
-    Write-Host "git push -u origin main" -ForegroundColor White
-    Write-Host ""
-}
+1. [Setup: menyambungkan bot ke room chat Telegram](docs/SETUP.md) (sekitar 10 menit, sekali saja)
+2. [Strategi: skor Buffett, nilai intrinsik, aturan entry & jual](docs/STRATEGI.md)
+3. [Workflow harian & manajemen risiko](docs/WORKFLOW.md)
 
-Write-Host "Press any key to exit..." -ForegroundColor Gray
-pause
+## Struktur
+
+```
+src/
+  yahoo.rs         data harga & laporan keuangan (Yahoo, tertunda ~10 menit)
+  fundamentals.rs  ROE, DER, owner earnings, FCF, CAGR
+  score.rs         skor Buffett 0-100 (aturan khusus bank)
+  valuation.rs     DCF owner earnings, Graham number, excess return bank
+  technical.rs     RSI, MA20/50, pemicu entry
+  signals.rs       aturan beli bertahap, jual, investigasi kerugian
+  telegram.rs      Telegram Bot API
+  idx.rs           fraksi harga BEI, lot, fee
+  main.rs          jadwal & perintah bot
+data/
+  universe.txt     daftar saham yang dipindai (edit bebas)
+  config.json      parameter strategi (yield SBN, margin of safety, dll.)
+  state.json       watchlist, posisi, jurnal (dibuat otomatis)
+  fundamentals.json  cache skor & valuasi (dibuat otomatis)
+```
+
+## Menjalankan di komputer sendiri
+
+```bash
+cargo build --release
+./target/release/bot-saham analyze BBCA          # analisa satu saham di terminal
+./target/release/bot-saham cmd "/beli BBRI 3000 10"  # jalankan perintah bot tanpa Telegram
+cargo test                                        # tes otomatis
+```
+
+Tanpa `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID`, semua pesan dicetak ke terminal.
+
+## Catatan
+
+- File `OKComputer_AI Trading Command Center.zip` adalah proyek lama dan tidak dipakai oleh bot ini.
+- Repo ini **publik**, jadi `data/state.json` (posisi, modal, jurnal) bisa dilihat orang. Kalau ingin privat, ubah repo menjadi private di Settings. Kuota gratis 2.000 menit/bulan tetap cukup karena jadwal di atas memakai sekitar 800 menit/bulan.

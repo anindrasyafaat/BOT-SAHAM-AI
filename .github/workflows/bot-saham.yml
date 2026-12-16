@@ -1,0 +1,66 @@
+# Bot saham ala Buffett: jadwal otomatis (gratis di GitHub Actions).
+# Waktu cron dalam UTC; WIB = UTC + 7. GitHub kadang menjalankan jadwal terlambat 5-15 menit.
+name: bot-saham
+
+on:
+  schedule:
+    - cron: "0 1 * * 6"          # Sabtu 08.00 WIB: pemindaian fundamental + Top 10
+    - cron: "30 9 * * 1-5"       # Senin-Jumat 16.30 WIB: sinyal harian setelah bursa tutup
+    - cron: "*/30 0-11 * * 1-5"  # Senin-Jumat 07.00-18.30 WIB: balas perintah tiap 30 menit
+    - cron: "0 12-22/2 * * *"    # Malam: balas perintah tiap 2 jam
+    - cron: "0 0-10/2 * * 0,6"   # Akhir pekan siang: balas perintah tiap 2 jam
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Tugas yang dijalankan"
+        required: true
+        default: setup
+        type: choice
+        options: [setup, chatid, poll, daily, weekly]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-saham
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pilih tugas
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "0 1 * * 6")    job=weekly ;;
+            "30 9 * * 1-5") job=daily ;;
+            "")             job="${{ inputs.job }}" ;;
+            *)              job=poll ;;
+          esac
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Jalankan ${{ steps.pick.outputs.job }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: ./target/release/bot-saham ${{ steps.pick.outputs.job }}
+
+      - name: Simpan data (state, skor, jurnal)
+        run: |
+          git config user.name "bot-saham"
+          git config user.email "bot-saham@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "data: ${{ steps.pick.outputs.job }} $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
